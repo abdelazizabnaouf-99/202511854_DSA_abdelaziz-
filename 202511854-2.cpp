@@ -3,29 +3,29 @@ using namespace std;
 
 int main() {
 
-    string names[5] = {"Ali", "Sara", "Ahmed", "Mona", "Khalid"};
-    int ages[5] = {45, 20, 30, 18, 50};
+    string names[] = {"Zuck","Shayd","Emely",
+                      "Amjed","Esther","Manar","Anne"};
 
-    string key;
-    bool found = false;
+    int n = 7;
+    string temp;
 
-    cout << "Enter name to search: ";
-    cin >> key;
+    for (int i = 0; i < n - 1; i++) {
 
-    for (int i = 0; i < 5; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
 
-        if (names[i] == key) {
+            if (names[j] > names[j + 1]) {
 
-            cout << key << " was found and is aged "
-                 << ages[i] << endl;
-
-            found = true;
-            break;
+                temp = names[j];
+                names[j] = names[j + 1];
+                names[j + 1] = temp;
+            }
         }
     }
 
-    if (!found) {
-        cout << "Not found";
+    cout << "Ascending order:\n";
+
+    for (int i = 0; i < n; i++) {
+        cout << names[i] << endl;
     }
 
     return 0;
